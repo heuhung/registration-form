@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Registration Form</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+   <style>
+       /* CSS: The "Skin" of your form */
+       body {
+           background-color: #f0f2f5;
+           font-family: 'Arial', sans-serif;
+           display: flex;
+           justify-content: center;
+           padding: 40px;
+       }
+
+
+       .registration-card {
+           background: white;
+           width: 650px;
+           border: 1px solid #ccc;
+           box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+       }
+
+
+       .blue-header {
+           background: #007bff;
+           color: white;
+           text-align: center;
+           padding: 15px;
+           font-size: 24px;
+           font-weight: bold;
+       }
+
+
+       form { padding: 30px; }
+
+
+       .input-row {
+           display: flex;
+           gap: 15px;
+           margin-bottom: 15px;
+       }
+
+
+       .input-container {
+           flex: 1;
+           position: relative;
+       }
+
+
+       .input-container i {
+           position: absolute;
+           left: 10px;
+           top: 12px;
+           color: #888;
+       }
+
+
+       input, select, textarea {
+           width: 100%;
+           padding: 10px 10px 10px 35px;
+           border: 1px solid #ddd;
+           border-radius: 4px;
+           box-sizing: border-box; /* Prevents input from overflowing */
+       }
+
+
+       textarea { height: 70px; padding-top: 10px; resize: none; }
+
+
+       .full-row { margin-bottom: 15px; }
+
+
+       .checkbox-area {
+           font-size: 13px;
+           color: #666;
+           margin: 20px 0;
+       }
+
+
+       .register-button {
+           background: #007bff;
+           color: white;
+           border: none;
+           padding: 12px 50px;
+           font-size: 16px;
+           border-radius: 4px;
+           cursor: pointer;
+           display: block;
+           margin: 0 auto;
+       }
+
+
+       .register-button:hover { background: #0056b3; }
+
+
+       .login-text {
+           text-align: center;
+           font-size: 14px;
+           margin-top: 20px;
+           border-top: 1px solid #eee;
+           padding-top: 15px;
+       }
+   </style>
+</head>
+<body>
+
+
+<div class="registration-card">
+   <div class="blue-header">Register</div>
+  
+   <form id="regForm">
+       <div class="input-row">
+           <div class="input-container">
+               <i class="fa fa-user"></i>
+               <input type="text" id="fName" placeholder="First Name" required>
+           </div>
+           <div class="input-container">
+               <i class="fa fa-user"></i>
+               <input type="text" id="lName" placeholder="Last Name" required>
+           </div>
+       </div>
+
+
+       <div class="input-row">
+           <div class="input-container">
+               <i class="fa fa-user-circle"></i>
+               <input type="text" id="user" placeholder="Username" required>
+           </div>
+           <div class="input-container">
+               <i class="fa fa-phone"></i>
+               <input type="text" id="phone" placeholder="Phone Number">
+           </div>
+       </div>
+
+
+       <div class="full-row">
+           <div class="input-container">
+               <i class="fa fa-envelope"></i>
+               <input type="email" placeholder="Your E-Mail Address" required>
+           </div>
+       </div>
+
+
+       <div class="input-row">
+           <div class="input-container" style="padding-left: 0;">
+               <select>
+                   <option disabled selected>Gender</option>
+                   <option>Male</option>
+                   <option>Female</option>
+               </select>
+           </div>
+           <div class="input-container">
+               <i class="fa fa-calendar"></i>
+               <input type="text" placeholder="Date Of Birth : DD/MM/YY">
+           </div>
+       </div>
+
+
+       <div class="input-row">
+           <div class="input-container">
+               <i class="fa fa-home"></i>
+               <textarea placeholder="Home Address"></textarea>
+           </div>
+           <div class="input-container">
+               <i class="fa fa-building"></i>
+               <textarea placeholder="Office Address"></textarea>
+           </div>
+       </div>
+
+
+       <div class="input-row">
+           <div class="input-container">
+               <i class="fa fa-lock"></i>
+               <input type="password" id="p1" placeholder="Password" required>
+           </div>
+           <div class="input-container">
+               <i class="fa fa-lock"></i>
+               <input type="password" id="p2" placeholder="Confirm Password" required>
+           </div>
+       </div>
+
+
+       <div class="checkbox-area">
+           <input type="checkbox" required> I agree with the terms & conditions.<br>
+           <input type="checkbox"> Receive best offers and updates.
+       </div>
+
+
+       <button type="submit" class="register-button">Register</button>
+
+
+       <p class="login-text">Already have an account? <a href="#">Login</a></p>
+   </form>
+</div>
+
+
+<script>
+   // JS: The "Brain" of your form
+   document.getElementById('regForm').addEventListener('submit', function(e) {
+       const firstName = document.getElementById('fName').value;
+       const lastName = document.getElementById('lName').value;
+       const pass1 = document.getElementById('p1').value;
+       const pass2 = document.getElementById('p2').value;
+
+
+       // Validation 1: Letters only for First/Last Name
+       const alphaOnly = /^[A-Za-z\s]+$/;
+       if (!alphaOnly.test(firstName) || !alphaOnly.test(lastName)) {
+           alert("Error: First and Last Name must only contain letters.");
+           e.preventDefault();
+           return;
+       }
+
+
+       // Validation 2: Passwords must match
+       if (pass1 !== pass2) {
+           alert("Error: Passwords do not match!");
+           e.preventDefault();
+           return;
+       }
+
+
+       alert("Success! Form is valid and ready to send.");
+   });
+</script>
+
+
+</body>
+</html>
+
